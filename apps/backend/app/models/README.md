@@ -68,18 +68,4 @@ def get_stats():
     return {"activity_count": activity_count}  # tambahkan media_count setelah PDC-2 siap
 ```
 
-## Definition of Done
-- [ ] Tabel `participants` dan `results` dibuat dengan foreign key yang benar ke `activities`.
-- [ ] `POST /activities`, `GET /activities/{id}`, `PUT /activities/{id}`,
-      `DELETE /activities/{id}` semuanya berfungsi dan sudah dites manual (curl/Swagger UI).
-- [ ] 404 yang jelas (bukan 500) kalau mengakses id yang tidak ada.
-- [ ] `POST /activities/{id}/participants` menyimpan data lengkap di database, tapi response
-      API mask nama jadi inisial kalau `consent_minor = false`.
-- [ ] UUID dipakai konsisten sebagai primary key semua tabel baru (SPEC.md §4) — tidak ada
-      auto-increment integer id.
-- [ ] `GET /stats` mengembalikan angka yang benar sesuai isi database.
-- [ ] Swagger UI (`/docs`) menampilkan semua endpoint di atas dengan contoh request/response
-      yang bisa dicoba langsung dari browser.
-- [ ] Sudah dites: delete 1 Activity yang punya Participant — didiskusikan & diputuskan dengan
-      jelas (dokumentasikan keputusannya): participant ikut terhapus, atau activity tidak
-      boleh dihapus kalau masih ada participant/media terkait.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

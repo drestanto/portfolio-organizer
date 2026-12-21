@@ -14,3 +14,5 @@ yang sama. Bagian frontend-nya (grid galeri + editor story) ada di
 ## Definition of done
 - Buka ulang album yang sama 2x berturut-turut -- request ke backend untuk thumbnail yang sudah
   di-cache tidak terjadi lagi (bisa dibuktikan lewat log/counter sederhana).
+
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

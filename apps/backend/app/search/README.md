@@ -51,16 +51,4 @@ def search_endpoint(q: str):
     return {"results": search(get_connection(), q)}
 ```
 
-## Definition of Done
-- [ ] `activities_fts` (dan `stories_fts`, `participants_fts` setelah tabelnya ada) terindex
-      otomatis lewat trigger setiap ada insert/update.
-- [ ] `GET /search?q=...` mengembalikan hasil gabungan 3 tipe data, masing-masing ditandai
-      tipenya (`activity`/`story`/`participant`).
-- [ ] Hasil search terurut relevansinya (pakai `bm25()` FTS5), bukan urutan sembarang.
-- [ ] Query dengan kata yang tidak ada mengembalikan list kosong dengan rapi, bukan error.
-- [ ] Waktu respons `< 200ms` untuk dataset dummy ~300 Activity, ~1000 Participant (ukur dan
-      catat angkanya, bukan cuma "terasa cepat").
-- [ ] Ada penjelasan tertulis (di sini atau laporan kelompok) kenapa search sengaja TIDAK
-      diparalelkan — kaitkan dengan skala acuan 30.000 media di SPEC.md §2.
-- [ ] Index tetap akurat setelah Activity diupdate (title berubah, search dengan title baru
-      ketemu, title lama tidak lagi muncul).
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

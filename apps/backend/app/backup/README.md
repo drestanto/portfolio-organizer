@@ -48,14 +48,4 @@ Panggil `check_schema_version(get_connection())` di `app/main.py` saat startup (
 `init_schema` dari PDC-1), dan tangkap `SchemaTooNewError` di exception handler supaya
 backend berhenti dengan pesan jelas, bukan error random.
 
-## Definition of Done
-- [ ] `create_backup()` menghasilkan file snapshot `library.db` di `data/backups/` dengan nama
-      bertimestamp.
-- [ ] `prune_old_backups()` menjaga maksimal 5 backup terakhir, yang lama otomatis dihapus.
-- [ ] Backup otomatis terjadi sebelum `swap_in` (PDC-9) dijalankan.
-- [ ] Backend yang dijalankan dengan db bikinan versi lebih baru (simulasikan: ubah
-      `schema_version` di `meta` jadi angka besar manual) menolak start dengan pesan
-      `SCHEMA_TOO_NEW` yang jelas, bukan crash traceback yang membingungkan.
-- [ ] Backend dengan db versi sama/lebih lama tetap start normal seperti biasa.
-- [ ] Dokumentasikan (komentar/README) cara manual restore dari backup kalau terjadi masalah,
-      untuk dipakai staff CASIO atau mentor kalau ada insiden data.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

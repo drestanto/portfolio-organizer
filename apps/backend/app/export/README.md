@@ -42,16 +42,4 @@ def export_pdf(payload: ExportIn):
     return {"job_id": job_id}
 ```
 
-## Definition of Done
-- [ ] Export Portfolio 10+ item (campuran foto + story) menghasilkan 1 file PDF yang valid dan
-      bisa dibuka di PDF reader biasa.
-- [ ] Endpoint `/export/pdf` membalas `202 {job_id}` segera, tidak menunggu render selesai.
-- [ ] Progress job naik bertahap seiring halaman yang selesai dirender (bukan loncat 0%→100%).
-- [ ] Render PDF tidak memblokir request lain ke backend selagi berjalan (tes: panggil
-      `GET /activities` selagi export jalan, harus tetap cepat merespons).
-- [ ] Portfolio kosong (0 item) ditolak dengan error jelas sebelum job dibuat, bukan
-      menghasilkan PDF kosong tanpa penjelasan.
-- [ ] Foto yang dipakai di PDF adalah rendition `print`/`preview` (resolusi cukup untuk print),
-      bukan `thumbnail` yang pecah kalau diperbesar.
-- [ ] File PDF hasil export disimpan di folder yang jelas (`data/exports/`) dan pathnya
-      dikembalikan lewat `GET /jobs/{id}` setelah selesai.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

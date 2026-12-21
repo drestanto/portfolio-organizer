@@ -89,18 +89,4 @@ def cancel_job_endpoint(job_id: str):
     return {"status": "cancel_requested"}
 ```
 
-## Definition of Done
-- [ ] Tabel `jobs` dibuat dengan semua kolom di atas.
-- [ ] Modul lain bisa `from app.jobs.manager import create_job, update_progress, ...` tanpa
-      perlu tahu detail penyimpanannya (SQL-nya tersembunyi di modul ini).
-- [ ] `GET /jobs/{id}` mengembalikan status terkini, progress, dan hasil/error sesuai state.
-- [ ] `POST /jobs/{id}/cancel` benar-benar membuat proses yang sedang jalan berhenti dalam
-      waktu wajar (bukan instan, tapi dalam hitungan detik) — dites dengan job import besar
-      yang dibatalkan di tengah jalan.
-- [ ] Job yang di-cancel membersihkan file sementara yang sudah terlanjur dibuat (koordinasi
-      dengan modul pemanggil, misal PDC-2/PDC-6, untuk cleanup di tempat yang tepat).
-- [ ] Job yang sebagian item-nya gagal tetap `completed` dengan daftar error per-item di
-      `result`, bukan `failed` total karena 1 item bermasalah (SPEC.md §6).
-- [ ] 404 yang jelas untuk `job_id` yang tidak ada, bukan 500.
-- [ ] Minimal 1 modul lain (PDC-2 atau PDC-6) sudah benar-benar memakai modul ini end-to-end
-      sebagai bukti kontraknya cukup jelas dipakai orang lain.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

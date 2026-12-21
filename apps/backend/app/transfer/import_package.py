@@ -42,15 +42,7 @@ Contoh implementasi (ganti NotImplementedError di bawah dengan versi serupa ini)
 Alur endpoint: stage_package -> verify_package (kalau ada bad_files, HAPUS staging_dir, jangan
 lanjut ke swap_in, kembalikan error ke user) -> swap_in hanya kalau verify_package() == [].
 
-Definition of done:
-- [ ] Import package yang sengaja dirusak salah satu file-nya (ubah 1 byte) -> ditolak dengan
-      error jelas, dan data lama di `data_dir` tetap utuh 100% setelah percobaan gagal ini.
-- [ ] Import package valid -> data lama tergantikan sepenuhnya, app bisa langsung jalan dengan
-      data baru (restart proses backend kalau diperlukan, dokumentasikan kalau begitu).
-- [ ] swap_in menggunakan rename/move folder (atomik di level filesystem), bukan copy file
-      satu-satu yang bisa berhenti di tengah jalan dan meninggalkan data campur aduk.
-- [ ] Ada rollback otomatis kalau swap_in gagal di tengah proses (data lama balik utuh).
-- [ ] Proses ini berjalan sebagai Job async (PDC-7), dengan progress terlihat untuk package besar.
+Definition of Done untuk modul ini ada di GitHub Issue PDC-9, bukan di file ini.
 """
 
 

@@ -85,17 +85,4 @@ Pakai `apps/backend/benchmarks/run_benchmark.py` punya PDC-11 untuk mengukur `in
 pada 1, 2, 4 worker dengan dataset dummy yang sama (misal 100 foto ~2MB masing-masing). Catat
 hasilnya di `benchmarks/results.md`.
 
-## Definition of Done
-- [ ] Tabel `media` dibuat dengan constraint `UNIQUE` di `sha256`.
-- [ ] Import 200 file yang mengandung beberapa file identik → file duplikat terdeteksi dan
-      tidak disimpan ulang (dibuktikan: jumlah baris `media` lebih sedikit dari jumlah file).
-- [ ] Hashing memakai `multiprocessing.Pool`, bukan loop sekuensial satu-satu.
-- [ ] Original tidak pernah ditimpa/diubah setelah masuk ke `media/originals/`.
-- [ ] Endpoint `/media/import` membalas `202 {job_id}` dalam waktu singkat, tidak menunggu
-      proses ingest selesai.
-- [ ] Progress job terlihat naik bertahap (bukan loncat dari 0% ke 100%) lewat `GET /jobs/{id}`.
-- [ ] 1 file korup di tengah batch tidak menggagalkan seluruh batch — dicatat sebagai error
-      per-file, job tetap `completed`.
-- [ ] Ada laporan benchmark nyata (bukan cuma rumus Amdahl) speedup 1 vs 2 vs 4 core, disimpan
-      di `benchmarks/results.md`, dengan kesimpulan singkat kenapa speedup-nya segitu (atau
-      kenapa tidak linear).
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

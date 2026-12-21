@@ -72,17 +72,4 @@ Activity: type, title, tanggal). Tambahkan form (modal atau halaman terpisah) un
 edit, submit lewat `apiPost("/activities", payload)`, lalu panggil ulang `mount(container)`
 supaya list ter-refresh.
 
-## Definition of Done
-- [ ] Tabel `participants` dan `results` dibuat, dengan foreign key ke `activities`.
-- [ ] `POST /activities` berhasil menyimpan dan `GET /activities` menampilkannya kembali.
-- [ ] `GET /activities/{id}`, `PUT /activities/{id}`, `DELETE /activities/{id}` semuanya bekerja
-      dan mengembalikan 404 yang jelas kalau id tidak ada.
-- [ ] Endpoint tambah Participant mem-mask nama jadi inisial kalau `consent_minor = false`.
-- [ ] Form tambah Activity di frontend: validasi field wajib (type, title, date) sebelum submit.
-- [ ] Setelah submit berhasil, list di layar ter-update tanpa perlu reload manual aplikasi.
-- [ ] Loading indicator muncul saat menunggu response BFF (tidak ada efek "freeze" — SPEC.md §7
-      poin 1).
-- [ ] Error dari backend/BFF (misal field kosong) ditampilkan sebagai pesan yang bisa dibaca
-      user, bukan JSON mentah atau console.error diam-diam.
-- [ ] Sudah dicoba: tambah minimal 3 Activity dengan tipe berbeda (training/internship/
-      competition), semuanya tampil benar di list.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

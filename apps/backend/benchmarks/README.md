@@ -49,16 +49,4 @@ Request: `{"type": "training", "title": "Pelatihan Guru", "date": "2026-03-01"}`
 Response (201): `{"id": "uuid-...", "type": "training", "title": "Pelatihan Guru", "date": "2026-03-01"}`
 ```
 
-## Definition of Done
-- [ ] `measure_speedup()` bisa dipanggil modul lain tanpa mereka menulis ulang kode pengukuran
-      waktu sendiri.
-- [ ] `benchmarks/results.md` berisi hasil nyata (bukan dikarang) untuk minimal PDC-2 dan PDC-3,
-      masing-masing dengan kesimpulan singkat kenapa speedup-nya segitu.
-- [ ] `docs/api/README.md` berisi minimal 8 operasi dengan contoh JSON request & response nyata
-      (hasil tes beneran, bukan tebakan), sesuai SPEC.md §8 yang mensyaratkan ini untuk kontrak
-      ke front end.
-- [ ] Dokumentasi API dan behavior Swagger UI (`/docs`) tidak bertentangan satu sama lain —
-      cek ulang setelah modul lain selesai, karena endpoint mereka bisa berubah.
-- [ ] Ada 1 bagian khusus di `docs/api/README.md` yang menjelaskan format error standar
-      (`{code, message, details}`) dan pola job panjang (`202 {job_id}` + polling), supaya
-      kelompok OS tidak perlu baca kode Python untuk paham pola ini.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

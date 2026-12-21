@@ -56,19 +56,4 @@ Render progress bar dari `data.progress` (0-100), dan daftar error per-file dari
 Tombol cancel memanggil `apiPost(`/media/jobs/${jobId}/cancel`)` (perlu endpoint baru di BFF +
 proxy ke backend PDC-7). Setelah cancel, hentikan polling dan tampilkan status "Dibatalkan".
 
-## Definition of Done
-- [ ] Bisa pilih Activity tujuan sebelum import dimulai.
-- [ ] Drag-drop 50+ file sekaligus tidak membuat UI freeze (bisa klik tab lain selagi import
-      jalan — bukti non-blocking UI, SPEC.md §7 poin 1).
-- [ ] File dikirim dalam chunk (Round Robin), bukan 1 request raksasa; jelaskan ukuran chunk
-      yang dipilih dan alasannya di komentar kode.
-- [ ] Progress bar bergerak sesuai `progress` dari job, update tiap 500ms-1 detik.
-- [ ] Setelah job selesai, ditampilkan ringkasan: berapa berhasil, berapa duplikat, berapa
-      gagal — bukan cuma "selesai" tanpa detail.
-- [ ] Tombol cancel benar-benar menghentikan progress (progress berhenti naik maksimal beberapa
-      detik setelah diklik).
-- [ ] Ada bukti penerapan SJF: tunjukkan (lewat log/komentar/demo) request thumbnail kecil
-      diproses lebih dulu dari request video besar yang datang bersamaan.
-- [ ] Ada bukti penerapan Aging: kalau user melakukan 1 import besar lalu beberapa import kecil
-      berturut-turut, import besar tidak starvation selamanya.
-- [ ] Error 1 file (misal file korup) tidak menggagalkan seluruh batch — file lain tetap lanjut.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

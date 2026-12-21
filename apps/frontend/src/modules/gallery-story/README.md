@@ -53,16 +53,4 @@ Textarea di bawah/samping grid, terhubung ke 1 `activity_id`. Simpan lewat
 `apiPost(`/stories/${activityId}`, { text })` (endpoint dari PDC-5) — debounce (tunggu user
 berhenti mengetik ~1 detik) sebelum auto-save, supaya tidak kirim request tiap ketikan.
 
-## Definition of Done
-- [ ] Pilih Activity menampilkan grid thumbnail media aktivitas itu saja (bukan semua media).
-- [ ] Scroll galeri 100+ foto tetap smooth (lazy-load terbukti bekerja — foto di luar layar
-      belum ter-load sampai discroll ke dekat).
-- [ ] Klik thumbnail membuka preview ukuran lebih besar (rendition `preview`, bukan `thumbnail`
-      yang dibesarkan paksa — akan buram).
-- [ ] LRU cache terbukti bekerja: buka ulang album yang sama 2x, request kedua ke backend untuk
-      thumbnail yang sama tidak terjadi lagi (bisa ditunjukkan lewat log/counter).
-- [ ] Cache ter-invalidasi otomatis kalau rendition media itu diregenerasi ulang (tidak
-      menampilkan thumbnail basi).
-- [ ] Story bisa diketik, tersimpan otomatis (debounced), dan muncul lagi dengan benar saat
-      Activity dibuka ulang di sesi lain.
-- [ ] Ada indikator "tersimpan"/"menyimpan..." supaya user tahu Story-nya sudah masuk atau belum.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

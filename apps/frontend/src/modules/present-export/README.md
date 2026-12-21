@@ -36,13 +36,4 @@ Setelah job `completed`, tampilkan tombol "Buka PDF" — di Electron bisa pakai
 `shell.openPath(filePath)` (lewat `preload.js`, expose fungsi ini via `contextBridge`, jangan
 akses Node API langsung dari renderer).
 
-## Definition of Done
-- [ ] Mode presentasi full-screen menampilkan Portfolio tanpa elemen editing yang mengganggu.
-- [ ] Bisa keluar dari mode presentasi dengan jelas (Escape atau tombol keluar).
-- [ ] Export PDF Portfolio berisi 10+ item berhasil menghasilkan file PDF yang bisa dibuka.
-- [ ] Progress export terlihat (progress bar bergerak, bukan diam di 0% sampai tiba-tiba 100%).
-- [ ] Aging terbukti bekerja: job export besar yang sudah lama menunggu akhirnya diproses, tidak
-      starvation permanen walau job kecil terus berdatangan (tunjukkan lewat demo/log).
-- [ ] Export yang gagal (misal Portfolio kosong) menampilkan pesan error yang jelas, bukan
-      progress bar yang diam di tempat tanpa penjelasan.
-- [ ] Tombol "Buka PDF" setelah export selesai benar-benar membuka file-nya.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

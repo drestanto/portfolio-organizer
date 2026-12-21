@@ -69,15 +69,4 @@ def upsert_story(activity_id: str, payload: StoryIn):
     return {"activity_id": activity_id, "text": payload.text}
 ```
 
-## Definition of Done
-- [ ] Tabel `stories`, `portfolios`, `portfolio_items` dibuat dengan relasi yang benar.
-- [ ] `POST /portfolios` membuat Portfolio baru dengan judul.
-- [ ] `POST /portfolios/{id}/items` menambah item, `DELETE .../items/{itemId}` menghapusnya.
-- [ ] `GET /portfolios/{id}` mengembalikan semua item SUDAH ter-resolve isinya (data Activity/
-      Media/Story penuh, bukan cuma `ref_id` mentah).
-- [ ] Mengedit Activity yang direferensikan sebuah Portfolio otomatis membuat
-      `GET /portfolios/{id}` menampilkan data terbaru (karena referensi, bukan copy — buktikan
-      dengan tes manual: edit title Activity, lihat Portfolio ikut berubah).
-- [ ] Menghapus item dari Portfolio tidak menghapus Activity/Media/Story aslinya.
-- [ ] `PUT /stories/{activity_id}` berhasil create maupun update (upsert) tanpa duplikat baris.
-- [ ] Urutan item (`item_order`) tersimpan dan konsisten saat Portfolio dibuka ulang.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

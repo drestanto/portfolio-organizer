@@ -32,15 +32,7 @@ Contoh implementasi (ganti NotImplementedError di bawah dengan versi serupa ini)
 Jalankan build_package sebagai Job (PDC-7): create_job -> jalankan di thread/process terpisah
 dengan callback on_progress -> update_progress -> mark_completed({"path": output_path}).
 
-Definition of done:
-- [ ] Package yang dihasilkan, kalau diperiksa manual (unzip), manifest.json-nya match persis
-      dengan isi foldernya (semua hash cocok 100%).
-- [ ] Proses build package jalan sebagai Job async (202 + job_id), tidak memblokir request lain.
-- [ ] Progress job terlihat naik seiring file yang sudah dimasukkan ke zip.
-- [ ] Build package untuk dataset besar (ribuan file dummy) tidak membuat backend hang untuk
-      request lain yang masuk bersamaan (SPEC.md §8: single-writer + WAL tetap terjaga).
-- [ ] File `.portfolioorg` yang dihasilkan bisa langsung dipakai PDC-9 (import_package.py) di
-      komputer "lain" (folder data berbeda) tanpa modifikasi manual.
+Definition of Done untuk modul ini ada di GitHub Issue PDC-8, bukan di file ini.
 """
 
 

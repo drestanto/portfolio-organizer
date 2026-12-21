@@ -57,15 +57,4 @@ def rebuild_all_renditions(conn):
 ```
 Berguna kalau target resolusi rendition berubah, atau sebagian file rendition hilang/korup.
 
-## Definition of Done
-- [ ] Tabel `renditions` dibuat, 1 baris per tier per media.
-- [ ] 1 foto menghasilkan 3 file rendition fisik di `data/media/renditions/<tier>/`.
-- [ ] Ukuran rendition sesuai target: thumbnail ≤256px, preview/print ≤1920px, JPEG quality 85.
-- [ ] Generate rendition 100+ foto berjalan paralel (`multiprocessing.Pool`), bukan satu-satu.
-- [ ] Progress job terlihat (terintegrasi dengan Job PDC-7) saat generate batch besar.
-- [ ] `rebuild_all_renditions` berhasil membangun ulang semua rendition dari nol tanpa
-      menyentuh file original sama sekali.
-- [ ] Video minimal menghasilkan 1 thumbnail frame yang representatif (bukan placeholder/ikon
-      generik untuk semua video).
-- [ ] Ada laporan benchmark speedup 1/2/4 core untuk generate rendition batch besar (kerja sama
-      PDC-11), konsisten formatnya dengan laporan PDC-2.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.

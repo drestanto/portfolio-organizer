@@ -33,15 +33,4 @@ dropTarget.addEventListener("drop", (e) => {
 `DELETE /portfolios/{id}/items/{itemId}` untuk hapus (lihat `apps/bff/src/routes/portfolios.js`
 — lengkapi proxy-nya). Urutan ulang: kirim ulang `order` tiap item yang posisinya berubah.
 
-## Definition of Done
-- [ ] Bisa membuat Portfolio baru dengan judul kustom.
-- [ ] Panel sumber menampilkan semua Activity, bisa di-search by title.
-- [ ] Minimal 5 item campuran (gabungan activity/media/story) bisa di-drag ke Portfolio.
-- [ ] Urutan item di Portfolio bisa diubah (drag reorder), dan urutannya tersimpan — kalau
-      Portfolio dibuka ulang (refresh/buka lagi), urutannya sama persis.
-- [ ] Item bisa dihapus dari Portfolio tanpa menghapus Activity/Media aslinya (hanya referensi
-      yang hilang, SPEC.md §4).
-- [ ] Ada indikasi visual jelas item mana saja yang sudah masuk Portfolio saat melihat panel
-      sumber (misal badge "sudah ditambahkan").
-- [ ] Portfolio dengan 0 item menampilkan empty state yang jelas ("belum ada item, drag dari
-      kiri"), bukan panel kosong tanpa penjelasan.
+Definition of Done untuk modul ini ada di GitHub Issue-nya masing-masing (lihat SPEC.md §11 untuk link issue tiap modul), bukan di file ini.
