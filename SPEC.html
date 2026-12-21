@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Portfolio Organizer — Master Requirement</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; line-height: 1.55; color: #1f2430; }
+h1, h2, h3 { color: #1f2430; }
+h1 { border-bottom: 3px solid #4b5bff; padding-bottom: 8px; }
+h2 { border-bottom: 1px solid #e2e4ea; padding-bottom: 6px; margin-top: 40px; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid #e2e4ea; padding: 8px 10px; text-align: left; }
+th { background: #f4f5f7; }
+code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+pre { background: #1f2430; color: #e2e4ea; padding: 14px; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; color: inherit; padding: 0; }
+a { color: #4b5bff; }
+</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Portfolio Organizer — Master Requirement</h1>
+</header>
+<h1 id="spec-portfolio-organizer">SPEC — Portfolio Organizer</h1>
+<p>Master requirement resmi untuk project <strong>Portfolio
+Organizer</strong>. Ini rujukan tunggal untuk semua 17 kelompok (6
+kelompok OS, 11 kelompok PDC). Kalau ada bagian spec ini yang mau
+diubah, diskusikan dulu lewat issue GitHub — jangan diubah sepihak,
+karena semua kelompok bergantung pada dokumen ini.</p>
+<p>Dokumen ini hasil gabungan ide terbaik dari seluruh tim yang
+mengerjakan UTS SRS sebelumnya, disatukan jadi satu requirement yang
+konsisten untuk dikerjakan bersama.</p>
+<h2 id="produk">1. Produk</h2>
+<p>Desktop app untuk divisi kalkulator <strong>CASIO</strong> menyimpan
+dan menyajikan portfolio kegiatan: training kalkulator, program
+internship, dan kompetisi matematika/kalkulator. Tiap kegiatan
+menghasilkan foto, video, daftar peserta, hasil, dan cerita.</p>
+<p><strong>Masalah yang diselesaikan:</strong> materi portfolio CASIO
+saat ini berantakan dan tidak tersusun, sehingga tiap kali harus
+presentasi ke partner/sekolah/klien/calon intern, seseorang harus
+mengumpulkan file dan menyusun slide manual.</p>
+<p><strong>Yang diinginkan CASIO:</strong> - Aplikasi desktop (bukan web
+yang butuh server hosted). Dikirim kosong, diisi sendiri oleh staff
+CASIO kapan saja, bertahun-tahun, tanpa bantuan developer. - Data bisa
+dipindah ke komputer lain dengan memindahkan datanya (lihat §5). -
+Kurasi dulu, baru tampilkan: pilih &amp; susun konten, lalu export ke
+PDF atau presentasi langsung (termasuk lewat screen-share di meeting). -
+Media (foto/video) bisa besar; kompresi tidak wajib tapi boleh kalau
+tidak merusak kualitas.</p>
+<p><strong>Pengguna:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>User</th>
+<th>Tujuan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CASIO admin / content staff</td>
+<td>Tambah &amp; edit aktivitas, upload media, tulis cerita, kurasi
+portfolio</td>
+</tr>
+<tr class="even">
+<td>CASIO presenter</td>
+<td>Presentasi portfolio terkurasi di meeting, atau export ke PDF</td>
+</tr>
+<tr class="odd">
+<td>Audiens eksternal (partner, sekolah, klien, calon intern)</td>
+<td>Melihat hasil PDF atau layar yang di-share; tidak pernah pakai app
+langsung</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tidak ada login/password.</strong> App ini single-user,
+offline, di satu laptop pada satu waktu. Cukup ada “mode kerja”:
+<strong>Edit</strong> (menambah/mengubah konten) dan
+<strong>Present</strong> (tampilan bersih untuk ditunjukkan ke audiens),
+yang bisa di-switch tanpa akun.</p>
+<p><strong>Target platform:</strong> desktop lintas platform — Windows,
+macOS, Linux (wajar karena dibangun di atas Electron, yang memang
+cross-platform by default).</p>
+<h2 id="skala-acuan-resmi-dipakai-semua-kelompok-untuk-nfr-supaya-hasil-antar-kelompok-bisa-dibandingkan">2.
+Skala acuan resmi (dipakai semua kelompok untuk NFR, supaya hasil antar
+kelompok bisa dibandingkan)</h2>
+<ul>
+<li><strong>~300 aktivitas</strong> terkumpul selama 5 tahun
+pemakaian.</li>
+<li><strong>~30.000 file media</strong> total (foto + video) pada titik
+itu.</li>
+<li>Semua requirement non-fungsional (NFR) dari kelompok manapun harus
+diukur terhadap skala ini, bukan angka yang dikarang
+sendiri-sendiri.</li>
+</ul>
+<h2 id="arsitektur">3. Arsitektur</h2>
+<pre><code>┌────────────────────┐   HTTP REST (127.0.0.1)   ┌──────────────────────┐   HTTP REST (localhost)   ┌─────────────────────────┐
+│  Frontend (Electron) │ ────────────────────────▶ │  BFF (Node/Express)   │ ─────────────────────────▶ │ Backend (Python FastAPI) │
+│  kelas OS            │ ◀──────────────────────── │  kelas OS              │ ◀───────────────────────── │  kelas PDC               │
+└────────────────────┘                            └──────────────────────┘                            └───────────┬─────────────┘
+                                                                                                                      ▼
+                                                                                                      ┌─────────────────────────┐
+                                                                                                      │ SQLite (library.db) +   │
+                                                                                                      │ folder media (data/)     │
+                                                                                                      └─────────────────────────┘</code></pre>
+<ul>
+<li><strong>Frontend + BFF</strong> = tanggung jawab kelas OS.
+<strong>Backend</strong> = tanggung jawab kelas PDC.</li>
+<li>Semua komunikasi antar layer: HTTP REST lokal
+(<code>127.0.0.1</code>), JSON, tanpa server yang di-hosting di
+internet.</li>
+<li>Tidak ada proses yang boleh memblokir UI thread Electron — kerja
+berat (import, export, hashing, render PDF) selalu lewat BFF → Backend
+secara asynchronous.</li>
+</ul>
+<h2 id="data-model-inti-dikelola-backendpdc-dipakai-lewat-api-oleh-frontendos">4.
+Data model inti (dikelola backend/PDC, dipakai lewat API oleh
+frontend/OS)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Activity</code></td>
+<td>id (UUID), type (<code>training</code> | <code>internship</code> |
+<code>competition</code>), title, date, description</td>
+</tr>
+<tr class="even">
+<td><code>Participant</code></td>
+<td>nama (di-mask jadi inisial jika <code>consent_minor = false</code>),
+sekolah/instansi</td>
+</tr>
+<tr class="odd">
+<td><code>Result</code></td>
+<td>hasil/skor terkait Activity + Participant</td>
+</tr>
+<tr class="even">
+<td><code>Media</code></td>
+<td>id (UUID), <code>sha256</code> (untuk dedup), path relatif, metadata
+(EXIF dasar), <code>activity_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>Rendition</code></td>
+<td>turunan Media: <code>thumbnail</code> | <code>preview</code> |
+<code>print</code>; selalu bisa dibangun ulang dari original, bukan
+sumber data</td>
+</tr>
+<tr class="even">
+<td><code>Story</code></td>
+<td>narasi teks terkait 1 Activity</td>
+</tr>
+<tr class="odd">
+<td><code>Portfolio</code></td>
+<td>kumpulan kurasi untuk 1 keperluan presentasi/export</td>
+</tr>
+<tr class="even">
+<td><code>PortfolioItem</code></td>
+<td>referensi ke Activity/Media/Story di dalam 1 Portfolio (referensi,
+bukan duplikasi)</td>
+</tr>
+<tr class="odd">
+<td><code>Job</code></td>
+<td>pekerjaan async: id, type, status, progress, error</td>
+</tr>
+</tbody>
+</table>
+<p>UUID dipakai sebagai primary key semua entity (bukan auto-increment
+integer), supaya data dari 2 laptop berbeda bisa digabung tanpa konflik
+ID saat import/export.</p>
+<h2 id="movable-data">5. Movable data</h2>
+<p>Dua cara resmi, dipakai bersama oleh OS (UI-nya) dan PDC
+(mesinnya):</p>
+<ol type="1">
+<li><p><strong>Folder copy</strong> — cara termudah. User cukup menyalin
+folder <code>data/</code> ke komputer/drive lain. Struktur folder
+(selalu path relatif, tidak pernah absolute path):</p>
+<pre><code>data/
+  library.db              (SQLite, WAL mode)
+  media/originals/&lt;hash-prefix&gt;/...   (tidak pernah diubah setelah masuk)
+  media/renditions/&lt;thumb|preview|print&gt;/...
+  backups/</code></pre></li>
+<li><p><strong>Package terverifikasi
+(<code>.portfolioorg</code>)</strong> — format zip, untuk pemindahan
+yang lebih aman (misal lewat USB). Isi wajib:</p>
+<ul>
+<li><code>manifest.json</code> — daftar semua file di package + hash
+<code>sha256</code> masing-masing.</li>
+<li>Snapshot <code>library.db</code>.</li>
+<li>Semua file media, mengikuti struktur path relatif yang sama seperti
+di atas.</li>
+</ul>
+<p>Proses import package: staging ke folder sementara → verifikasi
+checksum 100% cocok dengan manifest → baru swap atomik menggantikan
+<code>data/</code> yang lama. Kalau verifikasi gagal di titik manapun,
+data lama yang sudah ada <strong>tidak boleh</strong> ikut tertimpa atau
+rusak.</p>
+<p>Peringatan wajib ditampilkan ke user kalau target drive terdeteksi
+FAT32 (batas 4GB per file).</p></li>
+</ol>
+<h2 id="pola-job-panjang-error-kontrak-api-dipakai-semua-endpoint-yang-makan-waktu">6.
+Pola job panjang &amp; error (kontrak API, dipakai semua endpoint yang
+makan waktu)</h2>
+<ul>
+<li><p>Request yang makan waktu lama (import banyak file, export PDF,
+export/import package) tidak menunggu sampai selesai. Pola:
+<code>POST /x</code> → balas
+<code>202 Accepted { &quot;job_id&quot;: &quot;...&quot; }</code> segera → client polling
+<code>GET /jobs/{job_id}</code> tiap 500ms–1 detik.</p></li>
+<li><p>Status job:
+<code>queued → running → completed | failed | cancelled</code>. Job yang
+<code>running</code> harus bisa di-cancel; file sementara hasil kerja
+yang dibatalkan wajib dibersihkan.</p></li>
+<li><p>Kalau sebagian item gagal (misal 3 dari 200 foto gagal
+di-import), job tetap <code>completed</code> dengan daftar error
+per-item di dalam response-nya — tidak menghentikan seluruh job karena 1
+file rusak.</p></li>
+<li><p>Format error standar di seluruh API:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;MEDIA_CORRUPT&quot;</span><span class="fu">,</span> <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;File tidak bisa dibaca sebagai gambar/video&quot;</span><span class="fu">,</span> <span class="dt">&quot;details&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;file&quot;</span><span class="fu">:</span> <span class="st">&quot;foto_12.jpg&quot;</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div></li>
+<li><p>Kalau proses Backend mati total (bukan cuma 1 job gagal), BFF
+harus mendeteksi ini dan menampilkan pesan jelas ke user (“backend tidak
+merespons, coba restart aplikasi”) — tidak boleh membuat UI hang diam
+saja.</p></li>
+</ul>
+<h2 id="teknik-operating-systems-wajib-kelas-os-tiap-kelompok-pilih-terapkan-ke-4-ini-secara-konsisten">7.
+Teknik Operating Systems wajib (kelas OS, tiap kelompok pilih &amp;
+terapkan ke-4 ini secara konsisten)</h2>
+<ol type="1">
+<li><strong>Non-blocking UI thread</strong> — semua kerja berat lewat
+BFF/Backend, tidak pernah di UI thread Electron.</li>
+<li><strong>SJF (Shortest Job First)</strong> untuk antrean request
+BFF→Backend — request kecil (thumbnail, metadata) diprioritaskan di
+depan request besar (video, file berat).</li>
+<li><strong>Round Robin / chunking</strong> untuk batch import banyak
+file sekaligus, supaya file kecil tidak menunggu di belakang file besar
+yang sedang diproses.</li>
+<li><strong>Aging</strong> — job panjang (misal export PDF) yang
+terus-menerus kalah prioritas oleh job pendek harus dinaikkan
+prioritasnya seiring waktu tunggu, supaya tidak starvation.</li>
+</ol>
+<p>Bonus opsional (tidak wajib): LRU caching untuk thumbnail/album yang
+sering dibuka di BFF.</p>
+<h2 id="teknik-parallel-distributed-computing-wajib-kelas-pdc-tiap-kelompok-pilih-terapkan-ke-4-ini-secara-konsisten">8.
+Teknik Parallel &amp; Distributed Computing wajib (kelas PDC, tiap
+kelompok pilih &amp; terapkan ke-4 ini secara konsisten)</h2>
+<ol type="1">
+<li><strong>Process pool / data parallelism</strong> untuk hashing &amp;
+generate thumbnail saat import banyak file sekaligus.</li>
+<li><strong>Single machine, bukan distributed</strong> — dengan
+justifikasi tertulis (app ini tidak punya server hosted, jadi tidak ada
+beberapa mesin untuk dikoordinasi).</li>
+<li><strong>FTS5 indexing untuk search</strong> — pencarian itu sendiri
+sengaja <strong>tidak diparalelkan</strong>; jelaskan di dokumentasi
+kelompok kenapa index yang baik sudah cukup cepat untuk skala 30.000
+media, tanpa perlu paralelisasi tambahan.</li>
+<li><strong>Single-writer + WAL mode</strong> di SQLite, untuk menangani
+import dan export yang berjalan bersamaan tanpa saling merusak
+data.</li>
+</ol>
+<p>Wajib ada <strong>benchmark nyata</strong> (bukan cuma hitungan
+Amdahl’s Law di atas kertas): jalankan process pool pada 1, 2, dan 4
+core, dan laporkan speedup yang benar-benar terukur.</p>
+<h2 id="di-luar-scope-supaya-tidak-melebar-dari-brief-asli">9. Di luar
+scope (supaya tidak melebar dari brief asli)</h2>
+<ul>
+<li>Login/password/role-based authentication.</li>
+<li>Hosted web server atau akses remote multi-user.</li>
+<li>Enkripsi package <code>.portfolioorg</code> — dicatat sebagai
+<em>open question</em> ke CASIO di §10, bukan requirement wajib untuk
+Team Task/UAS.</li>
+<li>Fitur baru di luar “portfolio recap” (contoh: foto booth/QR
+check-in) — ide kreatif tapi di luar brief resmi, boleh jadi ide
+stretch/bonus personal, tidak masuk master requirement ini.</li>
+</ul>
+<h2 id="open-questions-untuk-casio">10. Open questions untuk CASIO</h2>
+<ol type="1">
+<li>Apakah package <code>.portfolioorg</code> perlu dienkripsi,
+mengingat kemungkinan berisi data anak di bawah umur (peserta kompetisi
+sekolah) dan bisa dibawa lewat USB yang bisa hilang/dicuri?</li>
+<li>Berapa estimasi nyata jumlah aktivitas &amp; media per tahun dari
+CASIO (angka 300 aktivitas/5 tahun &amp; 30.000 media di §2 adalah
+asumsi kerja, bukan data resmi dari CASIO)?</li>
+<li>Apakah staff CASIO butuh lebih dari 1 mode akses (misal 1 staff
+khusus hanya boleh pindah data, tidak boleh edit konten), atau cukup 1
+mode kerja untuk semua staff seperti di §1?</li>
+</ol>
+<h2 id="pembagian-tugas-kelompok">11. Pembagian tugas kelompok</h2>
+<p>Tiap modul punya 1 GitHub Issue sebagai tempat kelompok itu
+berkoordinasi &amp; melacak progress.</p>
+<h3 id="kelompok-os-frontend-electron-bff-nodeexpress">Kelompok OS
+(frontend Electron + BFF Node/Express)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Modul</th>
+<th>Folder</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OS-1</td>
+<td>Manajemen Aktivitas</td>
+<td><code>apps/frontend/src/modules/activities/</code>,
+<code>apps/bff/src/routes/activities.js</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/1">#1</a></td>
+</tr>
+<tr class="even">
+<td>OS-2</td>
+<td>Import Media &amp; Progress</td>
+<td><code>apps/frontend/src/modules/media-import/</code>,
+<code>apps/bff/src/routes/media.js</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/2">#2</a></td>
+</tr>
+<tr class="odd">
+<td>OS-3</td>
+<td>Galeri &amp; Story</td>
+<td><code>apps/frontend/src/modules/gallery-story/</code>,
+<code>apps/bff/src/cache/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/3">#3</a></td>
+</tr>
+<tr class="even">
+<td>OS-4</td>
+<td>Kurasi Portfolio</td>
+<td><code>apps/frontend/src/modules/portfolio-builder/</code>,
+<code>apps/bff/src/routes/portfolios.js</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/4">#4</a></td>
+</tr>
+<tr class="odd">
+<td>OS-5</td>
+<td>Presentasi &amp; Export PDF</td>
+<td><code>apps/frontend/src/modules/present-export/</code>,
+<code>apps/bff/src/routes/export.js</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/5">#5</a></td>
+</tr>
+<tr class="even">
+<td>OS-6</td>
+<td>Transfer Data &amp; Dashboard</td>
+<td><code>apps/frontend/src/modules/transfer-dashboard/</code>,
+<code>apps/bff/src/routes/transfer.js</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/6">#6</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="kelompok-pdc-backend-python-fastapi-sqlite">Kelompok PDC
+(backend Python FastAPI + SQLite)</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Modul</th>
+<th>Folder</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PDC-1</td>
+<td>Data Model &amp; Core CRUD</td>
+<td><code>apps/backend/app/models/</code>,
+<code>apps/backend/app/routers/activities.py</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/7">#7</a></td>
+</tr>
+<tr class="even">
+<td>PDC-2</td>
+<td>Ingest &amp; Dedup Media</td>
+<td><code>apps/backend/app/ingest/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/8">#8</a></td>
+</tr>
+<tr class="odd">
+<td>PDC-3</td>
+<td>Rendition Pipeline</td>
+<td><code>apps/backend/app/rendition/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/9">#9</a></td>
+</tr>
+<tr class="even">
+<td>PDC-4</td>
+<td>Search &amp; Indexing</td>
+<td><code>apps/backend/app/search/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/10">#10</a></td>
+</tr>
+<tr class="odd">
+<td>PDC-5</td>
+<td>Portfolio &amp; Story API</td>
+<td><code>apps/backend/app/routers/portfolios.py</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/11">#11</a></td>
+</tr>
+<tr class="even">
+<td>PDC-6</td>
+<td>PDF Export Engine</td>
+<td><code>apps/backend/app/export/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/12">#12</a></td>
+</tr>
+<tr class="odd">
+<td>PDC-7</td>
+<td>Job &amp; Progress Infrastruktur</td>
+<td><code>apps/backend/app/jobs/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/13">#13</a></td>
+</tr>
+<tr class="even">
+<td>PDC-8</td>
+<td>Export Package</td>
+<td><code>apps/backend/app/transfer/export_package.py</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/14">#14</a></td>
+</tr>
+<tr class="odd">
+<td>PDC-9</td>
+<td>Import Package</td>
+<td><code>apps/backend/app/transfer/import_package.py</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/15">#15</a></td>
+</tr>
+<tr class="even">
+<td>PDC-10</td>
+<td>Backup &amp; Schema Guard</td>
+<td><code>apps/backend/app/backup/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/16">#16</a></td>
+</tr>
+<tr class="odd">
+<td>PDC-11</td>
+<td>Benchmark &amp; API Docs</td>
+<td><code>apps/backend/benchmarks/</code>, <code>docs/api/</code></td>
+<td><a href="https://github.com/drestanto/portfolio-organizer/issues/17">#17</a></td>
+</tr>
+</tbody>
+</table>
+<p>Tiap folder punya <code>README.md</code> dengan tugas dan definition
+of done modul itu.</p>
+</body>
+</html>
