@@ -49,17 +49,19 @@ atas Electron, yang memang cross-platform by default).
 
 ## 3. Arsitektur
 
-```
-┌────────────────────┐   HTTP REST (127.0.0.1)   ┌──────────────────────┐   HTTP REST (localhost)   ┌─────────────────────────┐
-│  Frontend (Electron) │ ────────────────────────▶ │  BFF (Node/Express)   │ ─────────────────────────▶ │ Backend (Python FastAPI) │
-│  kelas OS            │ ◀──────────────────────── │  kelas OS              │ ◀───────────────────────── │  kelas PDC               │
-└────────────────────┘                            └──────────────────────┘                            └───────────┬─────────────┘
-                                                                                                                      ▼
-                                                                                                      ┌─────────────────────────┐
-                                                                                                      │ SQLite (library.db) +   │
-                                                                                                      │ folder media (data/)     │
-                                                                                                      └─────────────────────────┘
-```
+<div class="arch-diagram">
+<div class="arch-row">
+<div class="arch-box"><strong>Frontend</strong><span>Electron — kelas OS</span></div>
+<div class="arch-arrow"><span>HTTP REST<br>127.0.0.1</span></div>
+<div class="arch-box"><strong>BFF</strong><span>Node/Express — kelas OS</span></div>
+<div class="arch-arrow"><span>HTTP REST<br>localhost</span></div>
+<div class="arch-box"><strong>Backend</strong><span>Python FastAPI — kelas PDC</span></div>
+</div>
+<div class="arch-arrow-down">&#9660;<br><span>baca/tulis</span></div>
+<div class="arch-row">
+<div class="arch-box arch-box-wide"><strong>Penyimpanan</strong><span>SQLite (library.db) + folder media (data/)</span></div>
+</div>
+</div>
 
 - **Frontend + BFF** = tanggung jawab kelas OS. **Backend** = tanggung jawab kelas PDC.
 - Semua komunikasi antar layer: HTTP REST lokal (`127.0.0.1`), JSON, tanpa server yang di-hosting

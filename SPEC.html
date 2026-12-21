@@ -96,11 +96,39 @@ code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; font-size: 0.9
 pre { background: #1f2430; color: #e2e4ea; padding: 14px; border-radius: 8px; overflow-x: auto; }
 pre code { background: none; color: inherit; padding: 0; }
 a { color: #4b5bff; }
+.arch-diagram { margin: 20px 0; text-align: center; }
+.arch-row { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+.arch-box {
+flex: 1 1 0;
+border: 2px solid #4b5bff;
+border-radius: 8px;
+padding: 10px 10px;
+background: #f4f5f7;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+.arch-box strong { font-size: 13px; margin-bottom: 2px; }
+.arch-box span { font-size: 11px; color: #555; }
+.arch-box-wide { flex: 0 1 60%; margin: 0 auto; }
+.arch-arrow {
+flex: 0 0 90px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+font-size: 11px;
+color: #4b5bff;
+}
+.arch-arrow::before { content: "\2192"; font-size: 22px; line-height: 1; }
+.arch-arrow span { font-size: 10px; line-height: 1.2; text-align: center; color: #4b5bff; }
+.arch-arrow-down { margin: 6px 0; font-size: 18px; color: #4b5bff; line-height: 1.2; }
+.arch-arrow-down span { font-size: 10px; }
 @media print {
 @page { margin: 2cm; }
 body { margin: 0; max-width: none; color: #000; }
 h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
-table, pre { break-inside: avoid; page-break-inside: avoid; }
+table, pre, .arch-diagram { break-inside: avoid; page-break-inside: avoid; }
 a { color: #000; text-decoration: underline; }
 pre { background: #f4f5f7; color: #1f2430; border: 1px solid #c7cbd4; }
 }
@@ -189,15 +217,34 @@ diukur terhadap skala ini, bukan angka yang dikarang
 sendiri-sendiri.</li>
 </ul>
 <h2 id="arsitektur">3. Arsitektur</h2>
-<pre><code>┌────────────────────┐   HTTP REST (127.0.0.1)   ┌──────────────────────┐   HTTP REST (localhost)   ┌─────────────────────────┐
-│  Frontend (Electron) │ ────────────────────────▶ │  BFF (Node/Express)   │ ─────────────────────────▶ │ Backend (Python FastAPI) │
-│  kelas OS            │ ◀──────────────────────── │  kelas OS              │ ◀───────────────────────── │  kelas PDC               │
-└────────────────────┘                            └──────────────────────┘                            └───────────┬─────────────┘
-                                                                                                                      ▼
-                                                                                                      ┌─────────────────────────┐
-                                                                                                      │ SQLite (library.db) +   │
-                                                                                                      │ folder media (data/)     │
-                                                                                                      └─────────────────────────┘</code></pre>
+<div class="arch-diagram">
+<div class="arch-row">
+<div class="arch-box">
+<strong>Frontend</strong><span>Electron — kelas OS</span>
+</div>
+<div class="arch-arrow">
+<span>HTTP REST<br>127.0.0.1</span>
+</div>
+<div class="arch-box">
+<strong>BFF</strong><span>Node/Express — kelas OS</span>
+</div>
+<div class="arch-arrow">
+<span>HTTP REST<br>localhost</span>
+</div>
+<div class="arch-box">
+<strong>Backend</strong><span>Python FastAPI — kelas PDC</span>
+</div>
+</div>
+<div class="arch-arrow-down">
+▼<br><span>baca/tulis</span>
+</div>
+<div class="arch-row">
+<div class="arch-box arch-box-wide">
+<strong>Penyimpanan</strong><span>SQLite (library.db) + folder media
+(data/)</span>
+</div>
+</div>
+</div>
 <ul>
 <li><strong>Frontend + BFF</strong> = tanggung jawab kelas OS.
 <strong>Backend</strong> = tanggung jawab kelas PDC.</li>
@@ -318,7 +365,7 @@ di-import), job tetap <code>completed</code> dengan daftar error
 per-item di dalam response-nya — tidak menghentikan seluruh job karena 1
 file rusak.</p></li>
 <li><p>Format error standar di seluruh API:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;MEDIA_CORRUPT&quot;</span><span class="fu">,</span> <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;File tidak bisa dibaca sebagai gambar/video&quot;</span><span class="fu">,</span> <span class="dt">&quot;details&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;file&quot;</span><span class="fu">:</span> <span class="st">&quot;foto_12.jpg&quot;</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div></li>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span> <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;MEDIA_CORRUPT&quot;</span><span class="fu">,</span> <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;File tidak bisa dibaca sebagai gambar/video&quot;</span><span class="fu">,</span> <span class="dt">&quot;details&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;file&quot;</span><span class="fu">:</span> <span class="st">&quot;foto_12.jpg&quot;</span> <span class="fu">}</span> <span class="fu">}</span></span></code></pre></div></li>
 <li><p>Kalau proses Backend mati total (bukan cuma 1 job gagal), BFF
 harus mendeteksi ini dan menampilkan pesan jelas ke user (“backend tidak
 merespons, coba restart aplikasi”) — tidak boleh membuat UI hang diam
