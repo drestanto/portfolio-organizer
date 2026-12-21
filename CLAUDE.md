@@ -16,8 +16,9 @@ sebelum jam itu.
 
 ## Keputusan stack & scope
 - Frontend+BFF: Electron + Node/Express. Backend: Python + FastAPI + SQLite.
-- Monorepo. Kerja per modul di branch sendiri (nama = kode modul huruf kecil, misal `pdc-2`),
-  review & merge ke `main` lewat Pull Request (dosen me-review PR) — lihat `CONTRIBUTING.md`.
+- Monorepo. Kelompok tidak punya akses push ke repo utama — fork dulu, kerja di branch sendiri
+  di fork itu (nama = kode modul huruf kecil, misal `pdc-2`), lalu PR dari fork ke `main` repo
+  utama (dosen me-review PR) — lihat `CONTRIBUTING.md`.
 - Tanpa login/password.
 - Skala acuan NFR: ~300 aktivitas/5 tahun, ~30.000 media.
 - Target platform: lintas platform (Windows, macOS, Linux).
