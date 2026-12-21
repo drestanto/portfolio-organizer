@@ -4,9 +4,12 @@ Panduan ini untuk semua 17 kelompok (6 OS, 11 PDC). Dibuat sesederhana mungkin �
 langkah yang membingungkan, tanyakan, jangan dikira-kira.
 
 ## 0. Sebelum mulai
-1. Baca `SPEC.md` — ini kontrak yang mengikat semua kelompok, termasuk tabel pembagian modul.
-2. Buka folder modulmu (lihat tabel di `CLAUDE.md`). Di situ ada `README.md` khusus modulmu yang
-   menjelaskan: tugas apa yang harus diisi, dan definition of done-nya.
+1. Baca `SPEC.md` — ini kontrak yang mengikat semua kelompok, termasuk tabel pembagian modul
+   di §11 (link ke folder & GitHub Issue tiap kelompok ada di situ).
+2. Buka Issue modulmu di GitHub, lalu folder modulnya. Di situ ada `README.md` khusus modulmu
+   yang menjelaskan: tugas apa yang harus diisi, contoh kode, dan definition of done-nya.
+3. Diskusi, pertanyaan, dan update progress modulmu ditulis sebagai komentar di Issue itu —
+   bukan di chat terpisah, supaya semua orang bisa lihat.
 
 ## 1. Setup pertama kali
 ```bash

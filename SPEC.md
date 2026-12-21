@@ -174,31 +174,33 @@ process pool pada 1, 2, dan 4 core, dan laporkan speedup yang benar-benar teruku
 
 ## 11. Pembagian tugas kelompok
 
+Tiap modul punya 1 GitHub Issue sebagai tempat kelompok itu berkoordinasi & melacak progress.
+
 ### Kelompok OS (frontend Electron + BFF Node/Express)
 
-| # | Modul | Folder |
-|---|---|---|
-| OS-1 | Manajemen Aktivitas | `apps/frontend/src/modules/activities/`, `apps/bff/src/routes/activities.js` |
-| OS-2 | Import Media & Progress | `apps/frontend/src/modules/media-import/`, `apps/bff/src/routes/media.js` |
-| OS-3 | Galeri & Story | `apps/frontend/src/modules/gallery-story/`, `apps/bff/src/cache/` |
-| OS-4 | Kurasi Portfolio | `apps/frontend/src/modules/portfolio-builder/`, `apps/bff/src/routes/portfolios.js` |
-| OS-5 | Presentasi & Export PDF | `apps/frontend/src/modules/present-export/`, `apps/bff/src/routes/export.js` |
-| OS-6 | Transfer Data & Dashboard | `apps/frontend/src/modules/transfer-dashboard/`, `apps/bff/src/routes/transfer.js` |
+| # | Modul | Folder | Issue |
+|---|---|---|---|
+| OS-1 | Manajemen Aktivitas | `apps/frontend/src/modules/activities/`, `apps/bff/src/routes/activities.js` | [#1](https://github.com/drestanto/portfolio-organizer/issues/1) |
+| OS-2 | Import Media & Progress | `apps/frontend/src/modules/media-import/`, `apps/bff/src/routes/media.js` | [#2](https://github.com/drestanto/portfolio-organizer/issues/2) |
+| OS-3 | Galeri & Story | `apps/frontend/src/modules/gallery-story/`, `apps/bff/src/cache/` | [#3](https://github.com/drestanto/portfolio-organizer/issues/3) |
+| OS-4 | Kurasi Portfolio | `apps/frontend/src/modules/portfolio-builder/`, `apps/bff/src/routes/portfolios.js` | [#4](https://github.com/drestanto/portfolio-organizer/issues/4) |
+| OS-5 | Presentasi & Export PDF | `apps/frontend/src/modules/present-export/`, `apps/bff/src/routes/export.js` | [#5](https://github.com/drestanto/portfolio-organizer/issues/5) |
+| OS-6 | Transfer Data & Dashboard | `apps/frontend/src/modules/transfer-dashboard/`, `apps/bff/src/routes/transfer.js` | [#6](https://github.com/drestanto/portfolio-organizer/issues/6) |
 
 ### Kelompok PDC (backend Python FastAPI + SQLite)
 
-| # | Modul | Folder |
-|---|---|---|
-| PDC-1 | Data Model & Core CRUD | `apps/backend/app/models/`, `apps/backend/app/routers/activities.py` |
-| PDC-2 | Ingest & Dedup Media | `apps/backend/app/ingest/` |
-| PDC-3 | Rendition Pipeline | `apps/backend/app/rendition/` |
-| PDC-4 | Search & Indexing | `apps/backend/app/search/` |
-| PDC-5 | Portfolio & Story API | `apps/backend/app/routers/portfolios.py` |
-| PDC-6 | PDF Export Engine | `apps/backend/app/export/` |
-| PDC-7 | Job & Progress Infrastruktur | `apps/backend/app/jobs/` |
-| PDC-8 | Export Package | `apps/backend/app/transfer/export_package.py` |
-| PDC-9 | Import Package | `apps/backend/app/transfer/import_package.py` |
-| PDC-10 | Backup & Schema Guard | `apps/backend/app/backup/` |
-| PDC-11 | Benchmark & API Docs | `apps/backend/benchmarks/`, `docs/api/` |
+| # | Modul | Folder | Issue |
+|---|---|---|---|
+| PDC-1 | Data Model & Core CRUD | `apps/backend/app/models/`, `apps/backend/app/routers/activities.py` | [#7](https://github.com/drestanto/portfolio-organizer/issues/7) |
+| PDC-2 | Ingest & Dedup Media | `apps/backend/app/ingest/` | [#8](https://github.com/drestanto/portfolio-organizer/issues/8) |
+| PDC-3 | Rendition Pipeline | `apps/backend/app/rendition/` | [#9](https://github.com/drestanto/portfolio-organizer/issues/9) |
+| PDC-4 | Search & Indexing | `apps/backend/app/search/` | [#10](https://github.com/drestanto/portfolio-organizer/issues/10) |
+| PDC-5 | Portfolio & Story API | `apps/backend/app/routers/portfolios.py` | [#11](https://github.com/drestanto/portfolio-organizer/issues/11) |
+| PDC-6 | PDF Export Engine | `apps/backend/app/export/` | [#12](https://github.com/drestanto/portfolio-organizer/issues/12) |
+| PDC-7 | Job & Progress Infrastruktur | `apps/backend/app/jobs/` | [#13](https://github.com/drestanto/portfolio-organizer/issues/13) |
+| PDC-8 | Export Package | `apps/backend/app/transfer/export_package.py` | [#14](https://github.com/drestanto/portfolio-organizer/issues/14) |
+| PDC-9 | Import Package | `apps/backend/app/transfer/import_package.py` | [#15](https://github.com/drestanto/portfolio-organizer/issues/15) |
+| PDC-10 | Backup & Schema Guard | `apps/backend/app/backup/` | [#16](https://github.com/drestanto/portfolio-organizer/issues/16) |
+| PDC-11 | Benchmark & API Docs | `apps/backend/benchmarks/`, `docs/api/` | [#17](https://github.com/drestanto/portfolio-organizer/issues/17) |
 
 Tiap folder punya `README.md` dengan tugas dan definition of done modul itu.
