@@ -67,7 +67,10 @@ Tugas ini dinilai lewat Pull Request yang direview dosen, jadi **tidak commit la
 7. Dosen (atau mentor) me-review PR lewat GitHub, kasih komentar kalau ada yang kurang. Perbaiki
    di branch yang sama (commit baru, push lagi — PR otomatis ter-update), sampai disetujui dan
    di-merge oleh dosen.
-8. Kalau `git push` ditolak karena branch `main` sudah berubah duluan: `git fetch origin` lalu
+8. **Tiap anggota** (bukan cuma 1 orang per kelompok) tulis refleksi individu sebagai komentar
+   terpisah di Issue modulmu — lihat `SPEC.md` §12 untuk isinya. Dosen mengecek kelengkapan
+   kelompok dari jumlah komentar refleksi di tiap Issue.
+9. Kalau `git push` ditolak karena branch `main` sudah berubah duluan: `git fetch origin` lalu
    `git rebase origin/main` di branch-mu, baru `git push --force-with-lease`.
 
 ## 3. Kalau butuh ubah kontrak bersama (`SPEC.md`, `docs/api/`)

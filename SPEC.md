@@ -4,6 +4,8 @@ Master requirement resmi untuk project **Portfolio Organizer**. Ini rujukan tung
 kelompok (6 kelompok OS, 11 kelompok PDC). Kalau ada bagian spec ini yang mau diubah, diskusikan
 dulu lewat issue GitHub — jangan diubah sepihak, karena semua kelompok bergantung pada dokumen ini.
 
+<div class="deadline-banner">Deadline: Rabu, 7 Januari 2027, 23:59 WIB — PR tiap modul (bukti DoD di Issue) dan refleksi individu tiap anggota (lihat <a href="#refleksi-individu">§12</a>) harus sudah masuk sebelum jam itu.</div>
+
 ## 1. Produk
 
 Desktop app untuk divisi kalkulator **CASIO** menyimpan dan menyajikan portfolio kegiatan:
@@ -216,3 +218,21 @@ Tiap modul punya 1 GitHub Issue sebagai tempat kelompok itu berkoordinasi & mela
 | PDC-11 | Benchmark & API Docs | • `apps/backend/benchmarks/`<br>• `docs/api/` | [#17](https://github.com/drestanto/portfolio-organizer/issues/17) |
 
 Tiap folder punya `README.md` dengan tugas dan definition of done modul itu.
+
+## 12. Refleksi individu
+
+Selain PR dan bukti DoD, **tiap anggota** (bukan cuma 1 orang per kelompok) wajib menulis
+refleksi pribadi tentang project ini.
+
+**Cara submit:** tulis sebagai komentar sendiri (bukan nebeng komentar orang lain) di GitHub
+Issue modul kelompokmu (tabel link Issue ada di §11), diawali namamu. Ini supaya gampang
+dicek: jumlah komentar refleksi di 1 Issue harus sama dengan jumlah anggota kelompok itu.
+
+**Isi refleksi minimal:**
+- Bagian mana dari modul ini yang kamu kerjakan sendiri.
+- Teknik OS/PDC wajib (lihat [§7](#teknik-operating-systems-wajib) /
+  [§8](#teknik-parallel-distributed-computing-wajib)) mana yang paling susah dipahami atau
+  diterapkan, dan kenapa.
+- Kalau mengulang project ini, apa yang akan kamu lakukan berbeda.
+
+**Deadline refleksi sama dengan deadline PR: Rabu, 7 Januari 2027, 23:59 WIB.**

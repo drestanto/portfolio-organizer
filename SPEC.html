@@ -96,6 +96,17 @@ code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; font-size: 0.9
 pre { background: #1f2430; color: #e2e4ea; padding: 14px; border-radius: 8px; overflow-x: auto; }
 pre code { background: none; color: inherit; padding: 0; }
 a { color: #4b5bff; }
+.deadline-banner {
+background: #fff4e5;
+border: 2px solid #d97706;
+color: #7a4a00;
+border-radius: 8px;
+padding: 12px 16px;
+margin: 16px 0;
+font-weight: 600;
+font-size: 14px;
+}
+.deadline-banner a { color: #7a4a00; }
 .arch-diagram { margin: 20px 0; text-align: center; }
 .arch-row { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
 .arch-box {
@@ -147,6 +158,11 @@ Organizer</strong>. Ini rujukan tunggal untuk semua 17 kelompok (6
 kelompok OS, 11 kelompok PDC). Kalau ada bagian spec ini yang mau
 diubah, diskusikan dulu lewat issue GitHub — jangan diubah sepihak,
 karena semua kelompok bergantung pada dokumen ini.</p>
+<div class="deadline-banner">
+Deadline: Rabu, 7 Januari 2027, 23:59 WIB — PR tiap modul (bukti DoD di
+Issue) dan refleksi individu tiap anggota (lihat
+<a href="#refleksi-individu">§12</a>) harus sudah masuk sebelum jam itu.
+</div>
 <h2 id="produk">1. Produk</h2>
 <p>Desktop app untuk divisi kalkulator <strong>CASIO</strong> menyimpan
 dan menyajikan portfolio kegiatan: training kalkulator, program
@@ -591,5 +607,20 @@ berkoordinasi &amp; melacak progress.</p>
 </table>
 <p>Tiap folder punya <code>README.md</code> dengan tugas dan definition
 of done modul itu.</p>
+<h2 id="refleksi-individu">12. Refleksi individu</h2>
+<p>Selain PR dan bukti DoD, <strong>tiap anggota</strong> (bukan cuma 1
+orang per kelompok) wajib menulis refleksi pribadi tentang project
+ini.</p>
+<p><strong>Cara submit:</strong> tulis sebagai komentar sendiri (bukan
+nebeng komentar orang lain) di GitHub Issue modul kelompokmu (tabel link
+Issue ada di §11), diawali namamu. Ini supaya gampang dicek: jumlah
+komentar refleksi di 1 Issue harus sama dengan jumlah anggota kelompok
+itu.</p>
+<p><strong>Isi refleksi minimal:</strong> - Bagian mana dari modul ini
+yang kamu kerjakan sendiri. - Teknik OS/PDC wajib (lihat <a href="#teknik-operating-systems-wajib">§7</a> / <a href="#teknik-parallel-distributed-computing-wajib">§8</a>) mana yang
+paling susah dipahami atau diterapkan, dan kenapa. - Kalau mengulang
+project ini, apa yang akan kamu lakukan berbeda.</p>
+<p><strong>Deadline refleksi sama dengan deadline PR: Rabu, 7 Januari
+2027, 23:59 WIB.</strong></p>
 </body>
 </html>

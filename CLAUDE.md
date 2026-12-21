@@ -11,7 +11,8 @@ issue.
 
 ## Deadline
 Rabu, 7 Januari 2027, 23:59 WIB — PR tiap modul harus sudah dibuka & DoD dibuktikan di Issue
-masing-masing sebelum jam itu.
+masing-masing, dan tiap anggota sudah post refleksi individu di Issue modulnya (SPEC.md §12),
+sebelum jam itu.
 
 ## Keputusan stack & scope
 - Frontend+BFF: Electron + Node/Express. Backend: Python + FastAPI + SQLite.

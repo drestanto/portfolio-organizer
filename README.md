@@ -5,8 +5,10 @@ kompetisi): foto, video, peserta, hasil, cerita. Dikerjakan 17 kelompok: 6 kelom
 frontend+BFF (kelas Operating Systems) dan 11 kelompok backend (kelas Parallel & Distributed
 Computing).
 
-**Deadline: Rabu, 7 Januari 2027, 23:59 WIB.** PR tiap modul harus sudah dibuka (dan Definition
-of Done-nya dibuktikan di Issue masing-masing) sebelum jam itu — lihat `CONTRIBUTING.md`.
+**Deadline: Rabu, 7 Januari 2027, 23:59 WIB.** Sebelum jam itu: PR tiap modul harus sudah
+dibuka (dan Definition of Done-nya dibuktikan di Issue masing-masing — lihat
+`CONTRIBUTING.md`), dan **tiap anggota** sudah menulis refleksi individu sebagai komentar di
+Issue modulnya (lihat `SPEC.md` §12).
 
 ## Mulai dari sini
 1. **`SPEC.md`** — kontrak tunggal: produk, arsitektur, data model, API, teknik wajib, dan
