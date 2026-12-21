@@ -10,3 +10,7 @@ data/
 # bahan mentah UTS, bukan bagian app
 *.zip
 UTS Spec*.pdf
+
+# hasil generate automation test, bukan file sumber
+apps/backend/tests/timing_report.md
+apps/backend/.pytest_cache/

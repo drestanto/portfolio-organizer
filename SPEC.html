@@ -96,6 +96,14 @@ code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; font-size: 0.9
 pre { background: #1f2430; color: #e2e4ea; padding: 14px; border-radius: 8px; overflow-x: auto; }
 pre code { background: none; color: inherit; padding: 0; }
 a { color: #4b5bff; }
+@media print {
+@page { margin: 2cm; }
+body { margin: 0; max-width: none; color: #000; }
+h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+table, pre { break-inside: avoid; page-break-inside: avoid; }
+a { color: #000; text-decoration: underline; }
+pre { background: #f4f5f7; color: #1f2430; border: 1px solid #c7cbd4; }
+}
 </style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>

@@ -7,9 +7,9 @@ langkah yang membingungkan, tanyakan, jangan dikira-kira.
 1. Baca `SPEC.md` — ini kontrak yang mengikat semua kelompok, termasuk tabel pembagian modul
    di §11 (link ke folder & GitHub Issue tiap kelompok ada di situ).
 2. Buka Issue modulmu di GitHub, lalu folder modulnya. Di situ ada `README.md` khusus modulmu
-   yang menjelaskan: tugas apa yang harus diisi, contoh kode, dan definition of done-nya.
-3. Diskusi, pertanyaan, dan update progress modulmu ditulis sebagai komentar di Issue itu —
-   bukan di chat terpisah, supaya semua orang bisa lihat.
+   yang menjelaskan: tugas apa yang harus diisi, contoh kode, dan Definition of Done-nya.
+3. Diskusi dan pertanyaan ditulis sebagai komentar di Issue itu — bukan di chat terpisah,
+   supaya semua orang (termasuk dosen) bisa lihat progresnya.
 
 ## 1. Setup pertama kali
 ```bash
@@ -20,7 +20,7 @@ cd portfolio-organizer
 cd apps/backend
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
 
 # BFF + Frontend (kelompok OS)
@@ -28,33 +28,54 @@ cd apps/bff && npm install && npm run dev     # jalan di terminal 1
 cd apps/frontend && npm install && npm start  # jalan di terminal 2
 ```
 
-## 2. Kerja harian
-1. **Pull dulu** sebelum mulai kerja setiap sesi: `git pull`. Ini wajib karena kita kerja di
-   `main` tanpa branch — kalau tidak pull dulu, pekerjaanmu bisa bentrok dengan kelompok lain.
-2. Edit **hanya file di folder modulmu sendiri**. Jangan sentuh folder modul kelompok lain —
-   kalau butuh sesuatu dari modul lain, itu harus lewat kontrak API/fungsi yang sudah didefinisikan
-   di `SPEC.md` atau `docs/api/`, bukan dengan mengubah kodenya langsung.
-3. Commit sesering mungkin dengan pesan jelas, diawali kode modulmu:
+## 2. Kerja harian — pakai branch + Pull Request
+Tugas ini dinilai lewat Pull Request yang direview dosen, jadi **tidak commit langsung ke
+`main`**. Alurnya:
+
+1. **Pull dulu** dari `main` sebelum mulai kerja setiap sesi, lalu buat branch baru dari kode
+   modulmu (nama branch = kode modul huruf kecil):
+   ```bash
+   git checkout main
+   git pull
+   git checkout -b pdc-2        # ganti sesuai kode modulmu, contoh: os-1, pdc-7
+   ```
+2. Edit **hanya file di folder modulmu sendiri** (lihat tabel folder di `SPEC.md` §11). Jangan
+   sentuh folder modul kelompok lain — kalau butuh sesuatu dari modul lain, itu lewat kontrak
+   API/fungsi yang sudah didefinisikan di `SPEC.md`/`docs/api/`, bukan dengan mengubah kodenya
+   langsung.
+3. Commit sesering mungkin, pesan diawali kode modulmu:
    ```bash
    git add apps/backend/app/ingest/
    git commit -m "[PDC-2] tambah deteksi duplikat pakai sha256"
-   git push
    ```
-4. Kalau `git push` ditolak karena ada perubahan baru dari kelompok lain: `git pull --rebase`
-   lalu `git push` lagi. Kalau ada conflict dan bingung, tanya dulu sebelum asal pilih salah satu
-   sisi conflict.
+4. **Sebelum buka PR, jalankan appnya dan cek satu-satu poin Definition of Done di Issue
+   modulmu.** Jangan centang DoD dari membaca kode saja — benar-benar jalankan (`uvicorn`/
+   `npm start`, atau automation test di `apps/backend/tests/` dan
+   `apps/frontend/tests/smoke-test.js`) dan buktikan tiap poin itu benar terjadi.
+5. Push branch-mu dan buka Pull Request ke `main`:
+   ```bash
+   git push -u origin pdc-2
+   gh pr create --title "[PDC-2] Ingest & Dedup Media" --body "Closes #8"
+   ```
+   (atau lewat GitHub web: tombol "Compare & pull request"). Judul PR diawali kode modul. Isi
+   body PR minimal 1 baris `Closes #<nomor issue modulmu>` supaya Issue otomatis ter-link dan
+   tertutup saat PR di-merge.
+6. **Di Issue modulmu, tulis komentar bukti DoD**: untuk tiap poin DoD yang sudah lolos,
+   lampirkan screenshot/GIF hasil run (drag-drop gambar langsung ke kotak komentar GitHub) atau
+   output test (misal isi `timing_report.md`, atau log `npm run test:smoke`). Ini bukti untuk
+   dosen bahwa DoD-nya benar dicoba, bukan cuma diklaim selesai.
+7. Dosen (atau mentor) me-review PR lewat GitHub, kasih komentar kalau ada yang kurang. Perbaiki
+   di branch yang sama (commit baru, push lagi — PR otomatis ter-update), sampai disetujui dan
+   di-merge oleh dosen.
+8. Kalau `git push` ditolak karena branch `main` sudah berubah duluan: `git fetch origin` lalu
+   `git rebase origin/main` di branch-mu, baru `git push --force-with-lease`.
 
 ## 3. Kalau butuh ubah kontrak bersama (`SPEC.md`, `docs/api/`)
-Jangan langsung edit. Buka issue di GitHub dulu, jelaskan kenapa, tunggu didiskusikan — karena
-perubahan di situ berdampak ke semua 17 kelompok, bukan cuma kelompokmu.
+Jangan langsung edit. Buka issue baru di GitHub dulu, jelaskan kenapa, tunggu didiskusikan —
+karena perubahan di situ berdampak ke semua 17 kelompok, bukan cuma kelompokmu. Kalau sudah
+disetujui, perubahan itu juga lewat PR seperti biasa.
 
-## 4. Definition of done per modul
-Modulmu dianggap selesai kalau:
-- Semua `// TODO` di folder modulmu sudah diisi (lihat README modul masing-masing untuk daftarnya).
-- Bisa dijalankan tanpa error mengikuti langkah di §1.
-- Menerapkan teknik OS/PDC wajib yang ditugaskan ke modulmu (lihat `SPEC.md` §7/§8).
-- Tandai issue modulmu di GitHub sebagai selesai.
-
-## 5. Kalau stuck
+## 4. Kalau stuck
 Baca dulu `SPEC.md` dan README modulmu sekali lagi — kemungkinan jawabannya sudah ada di situ.
-Kalau benar-benar belum terjawab, itu baru jadi pertanyaan untuk didiskusikan ke pengajar/mentor.
+Kalau benar-benar belum terjawab, tulis sebagai komentar di Issue modulmu, supaya pengajar/
+mentor bisa jawab di tempat yang sama.

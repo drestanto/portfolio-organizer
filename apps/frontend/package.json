@@ -4,7 +4,8 @@
   "private": true,
   "main": "src/main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "test:smoke": "node tests/smoke-test.js"
   },
   "devDependencies": {
     "electron": "^33.0.0"

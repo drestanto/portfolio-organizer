@@ -9,12 +9,20 @@ portfolio kegiatan. Dikerjakan 17 kelompok (6 OS, 11 PDC). Baca `SPEC.md` dulu �
 tunggal data model, API, dan teknik wajib. Jangan improvisasi di luar itu tanpa diskusi lewat
 issue.
 
+## Deadline
+Rabu, 7 Januari 2027, 23:59 WIB — PR tiap modul harus sudah dibuka & DoD dibuktikan di Issue
+masing-masing sebelum jam itu.
+
 ## Keputusan stack & scope
 - Frontend+BFF: Electron + Node/Express. Backend: Python + FastAPI + SQLite.
-- Monorepo, tanpa branch per kelompok — kerja di folder modul masing-masing, commit ke `main`.
+- Monorepo. Kerja per modul di branch sendiri (nama = kode modul huruf kecil, misal `pdc-2`),
+  review & merge ke `main` lewat Pull Request (dosen me-review PR) — lihat `CONTRIBUTING.md`.
 - Tanpa login/password.
 - Skala acuan NFR: ~300 aktivitas/5 tahun, ~30.000 media.
 - Target platform: lintas platform (Windows, macOS, Linux).
+- App final ke CASIO harus 1-klik offline: backend Python di-bundle jadi executable
+  (PyInstaller), BFF jalan di dalam proses Electron, `main.js` auto-spawn backend saat start
+  (lihat `README.md` bagian "Cara app ini dijalankan"). Belum dikerjakan di tahap 17 modul ini.
 
 ## Struktur repo
 ```
