@@ -1,9 +1,9 @@
 /**
  * Helper bersama untuk memanggil backend FastAPI (kelas PDC). Dipakai semua route modul OS.
  * Jangan hardcode base URL di tiap route -- selalu lewat sini supaya gampang diganti.
+ * Pakai fetch bawaan Node 18+ -- jangan pasang ulang node-fetch (versi terbarunya ESM-only,
+ * tidak bisa di-require() dari CommonJS seperti file ini).
  */
-const fetch = require("node-fetch");
-
 const BACKEND_BASE_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 async function callBackend(method, path, body) {

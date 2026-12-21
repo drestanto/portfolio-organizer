@@ -31,8 +31,11 @@ def create_activity(payload: ActivityIn):
 
 @router.get("")
 def list_activities():
-    # TODO (PDC-1): SELECT * FROM activities, support pagination untuk skala 300 aktivitas.
-    raise NotImplementedError("TODO: list activities")
+    """Sudah jalan sebagai contoh pola -- lihat README.md untuk kenapa ini dikasih utuh.
+    TODO (PDC-1): tambahkan pagination/filter kalau datanya sudah banyak (skala SPEC.md §2)."""
+    conn = get_connection()
+    rows = conn.execute("SELECT * FROM activities ORDER BY date DESC").fetchall()
+    return {"items": [dict(row) for row in rows]}
 
 
 @router.get("/{activity_id}")

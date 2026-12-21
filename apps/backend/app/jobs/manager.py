@@ -1,4 +1,4 @@
-"""PDC-7: job manager generik dipakai modul lain. Lihat README.md untuk tugas lengkap."""
+"""PDC-7: job manager generik dipakai modul lain. Lihat README.md untuk kode lengkapnya."""
 
 
 def create_job(job_type: str) -> str:
@@ -27,11 +27,17 @@ def mark_cancelled(job_id: str) -> None:
 
 
 def get_job(job_id: str) -> dict:
-    """TODO (PDC-7): SELECT job by id, 404 kalau tidak ada."""
+    """TODO (PDC-7): SELECT job by id, raise KeyError kalau tidak ada (mapping ke 404)."""
     raise NotImplementedError
 
 
 def request_cancel(job_id: str) -> None:
-    """TODO (PDC-7): set flag 'cancel_requested' -- worker yang sedang proses job ini harus
-    mengecek flag ini secara berkala dan berhenti sendiri (lihat README.md)."""
+    """TODO (PDC-7): set flag cancel_requested=1 -- worker yang sedang proses job ini harus
+    mengecek is_cancel_requested() secara berkala dan berhenti sendiri (lihat README.md)."""
+    raise NotImplementedError
+
+
+def is_cancel_requested(job_id: str) -> bool:
+    """TODO (PDC-7): dipanggil dari dalam loop modul lain (PDC-2, PDC-6, ...) untuk tahu kapan
+    harus berhenti."""
     raise NotImplementedError
