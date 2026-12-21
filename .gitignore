@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+data/
+!data/.gitkeep
+*.db
+.DS_Store
+
+# bahan mentah UTS, bukan bagian app
+*.zip
+UTS Spec*.pdf

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Organizer</title>
+</head>
+<body>
+  <!-- Shell navigasi minimal. Tiap modul render isinya sendiri ke <div id="app"> --
+       lihat src/modules/<nama-modul>/README.md untuk cara modul dipasang di sini. -->
+  <nav>
+    <button data-module="activities">Aktivitas</button>
+    <button data-module="media-import">Import Media</button>
+    <button data-module="gallery-story">Galeri & Story</button>
+    <button data-module="portfolio-builder">Kurasi Portfolio</button>
+    <button data-module="present-export">Presentasi & Export</button>
+    <button data-module="transfer-dashboard">Dashboard & Transfer</button>
+  </nav>
+  <div id="app">
+    <!-- TODO: tiap modul mount komponennya di sini saat tombol navigasinya diklik -->
+  </div>
+  <script type="module" src="./router.js"></script>
+</body>
+</html>
