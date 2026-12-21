@@ -147,9 +147,6 @@ Organizer</strong>. Ini rujukan tunggal untuk semua 17 kelompok (6
 kelompok OS, 11 kelompok PDC). Kalau ada bagian spec ini yang mau
 diubah, diskusikan dulu lewat issue GitHub — jangan diubah sepihak,
 karena semua kelompok bergantung pada dokumen ini.</p>
-<p>Dokumen ini hasil gabungan ide terbaik dari seluruh tim yang
-mengerjakan UTS SRS sebelumnya, disatukan jadi satu requirement yang
-konsisten untuk dikerjakan bersama.</p>
 <h2 id="produk">1. Produk</h2>
 <p>Desktop app untuk divisi kalkulator <strong>CASIO</strong> menyimpan
 dan menyajikan portfolio kegiatan: training kalkulator, program
@@ -159,14 +156,19 @@ menghasilkan foto, video, daftar peserta, hasil, dan cerita.</p>
 saat ini berantakan dan tidak tersusun, sehingga tiap kali harus
 presentasi ke partner/sekolah/klien/calon intern, seseorang harus
 mengumpulkan file dan menyusun slide manual.</p>
-<p><strong>Yang diinginkan CASIO:</strong> - Aplikasi desktop (bukan web
-yang butuh server hosted). Dikirim kosong, diisi sendiri oleh staff
-CASIO kapan saja, bertahun-tahun, tanpa bantuan developer. - Data bisa
-dipindah ke komputer lain dengan memindahkan datanya (lihat §5). -
-Kurasi dulu, baru tampilkan: pilih &amp; susun konten, lalu export ke
-PDF atau presentasi langsung (termasuk lewat screen-share di meeting). -
-Media (foto/video) bisa besar; kompresi tidak wajib tapi boleh kalau
-tidak merusak kualitas.</p>
+<p><strong>Yang diinginkan CASIO:</strong></p>
+<ul>
+<li>Aplikasi desktop (bukan web yang butuh server hosted). Dikirim
+kosong, diisi sendiri oleh staff CASIO kapan saja, bertahun-tahun, tanpa
+bantuan developer.</li>
+<li>Data bisa dipindah ke komputer lain dengan memindahkan datanya
+(lihat <a href="#movable-data">§5 Movable Data</a>).</li>
+<li>Kurasi dulu, baru tampilkan: pilih &amp; susun konten, lalu export
+ke PDF atau presentasi langsung (termasuk lewat screen-share di
+meeting).</li>
+<li>Media (foto/video) bisa besar; kompresi tidak wajib tapi boleh kalau
+tidak merusak kualitas.</li>
+</ul>
 <p><strong>Pengguna:</strong></p>
 <table>
 <colgroup>
@@ -204,9 +206,9 @@ yang bisa di-switch tanpa akun.</p>
 <p><strong>Target platform:</strong> desktop lintas platform — Windows,
 macOS, Linux (wajar karena dibangun di atas Electron, yang memang
 cross-platform by default).</p>
-<h2 id="skala-acuan-resmi-dipakai-semua-kelompok-untuk-nfr-supaya-hasil-antar-kelompok-bisa-dibandingkan">2.
-Skala acuan resmi (dipakai semua kelompok untuk NFR, supaya hasil antar
-kelompok bisa dibandingkan)</h2>
+<h2 id="skala-acuan-resmi">2. Skala acuan resmi</h2>
+<p>Dipakai semua kelompok untuk ukuran NFR, supaya hasil antar kelompok
+bisa dibandingkan.</p>
 <ul>
 <li><strong>~300 aktivitas</strong> terkumpul selama 5 tahun
 pemakaian.</li>
@@ -255,9 +257,8 @@ internet.</li>
 berat (import, export, hashing, render PDF) selalu lewat BFF → Backend
 secara asynchronous.</li>
 </ul>
-<h2 id="data-model-inti-dikelola-backendpdc-dipakai-lewat-api-oleh-frontendos">4.
-Data model inti (dikelola backend/PDC, dipakai lewat API oleh
-frontend/OS)</h2>
+<h2 id="data-model-inti">4. Data model inti</h2>
+<p>Dikelola backend/PDC, dipakai lewat API oleh frontend/OS.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -347,9 +348,8 @@ rusak.</p>
 <p>Peringatan wajib ditampilkan ke user kalau target drive terdeteksi
 FAT32 (batas 4GB per file).</p></li>
 </ol>
-<h2 id="pola-job-panjang-error-kontrak-api-dipakai-semua-endpoint-yang-makan-waktu">6.
-Pola job panjang &amp; error (kontrak API, dipakai semua endpoint yang
-makan waktu)</h2>
+<h2 id="pola-job-panjang-error">6. Pola job panjang &amp; error</h2>
+<p>Kontrak API ini dipakai semua endpoint yang makan waktu.</p>
 <ul>
 <li><p>Request yang makan waktu lama (import banyak file, export PDF,
 export/import package) tidak menunggu sampai selesai. Pola:
@@ -371,9 +371,10 @@ harus mendeteksi ini dan menampilkan pesan jelas ke user (“backend tidak
 merespons, coba restart aplikasi”) — tidak boleh membuat UI hang diam
 saja.</p></li>
 </ul>
-<h2 id="teknik-operating-systems-wajib-kelas-os-tiap-kelompok-pilih-terapkan-ke-4-ini-secara-konsisten">7.
-Teknik Operating Systems wajib (kelas OS, tiap kelompok pilih &amp;
-terapkan ke-4 ini secara konsisten)</h2>
+<h2 id="teknik-operating-systems-wajib">7. Teknik Operating Systems
+wajib</h2>
+<p>Untuk kelas OS. Tiap kelompok pilih &amp; terapkan ke-4 teknik ini
+secara konsisten.</p>
 <ol type="1">
 <li><strong>Non-blocking UI thread</strong> — semua kerja berat lewat
 BFF/Backend, tidak pernah di UI thread Electron.</li>
@@ -389,9 +390,10 @@ prioritasnya seiring waktu tunggu, supaya tidak starvation.</li>
 </ol>
 <p>Bonus opsional (tidak wajib): LRU caching untuk thumbnail/album yang
 sering dibuka di BFF.</p>
-<h2 id="teknik-parallel-distributed-computing-wajib-kelas-pdc-tiap-kelompok-pilih-terapkan-ke-4-ini-secara-konsisten">8.
-Teknik Parallel &amp; Distributed Computing wajib (kelas PDC, tiap
-kelompok pilih &amp; terapkan ke-4 ini secara konsisten)</h2>
+<h2 id="teknik-parallel-distributed-computing-wajib">8. Teknik Parallel
+&amp; Distributed Computing wajib</h2>
+<p>Untuk kelas PDC. Tiap kelompok pilih &amp; terapkan ke-4 teknik ini
+secara konsisten.</p>
 <ol type="1">
 <li><strong>Process pool / data parallelism</strong> untuk hashing &amp;
 generate thumbnail saat import banyak file sekaligus.</li>
@@ -409,14 +411,14 @@ data.</li>
 <p>Wajib ada <strong>benchmark nyata</strong> (bukan cuma hitungan
 Amdahl’s Law di atas kertas): jalankan process pool pada 1, 2, dan 4
 core, dan laporkan speedup yang benar-benar terukur.</p>
-<h2 id="di-luar-scope-supaya-tidak-melebar-dari-brief-asli">9. Di luar
-scope (supaya tidak melebar dari brief asli)</h2>
+<h2 id="di-luar-scope">9. Di luar scope</h2>
+<p>Supaya tidak melebar dari brief asli.</p>
 <ul>
 <li>Login/password/role-based authentication.</li>
 <li>Hosted web server atau akses remote multi-user.</li>
 <li>Enkripsi package <code>.portfolioorg</code> — dicatat sebagai
-<em>open question</em> ke CASIO di §10, bukan requirement wajib untuk
-Team Task/UAS.</li>
+<em>open question</em> ke CASIO di <a href="#open-questions-untuk-casio">§10 Open Questions untuk CASIO</a>,
+bukan requirement wajib untuk Team Task/UAS.</li>
 <li>Fitur baru di luar “portfolio recap” (contoh: foto booth/QR
 check-in) — ide kreatif tapi di luar brief resmi, boleh jadi ide
 stretch/bonus personal, tidak masuk master requirement ini.</li>
@@ -427,11 +429,12 @@ stretch/bonus personal, tidak masuk master requirement ini.</li>
 mengingat kemungkinan berisi data anak di bawah umur (peserta kompetisi
 sekolah) dan bisa dibawa lewat USB yang bisa hilang/dicuri?</li>
 <li>Berapa estimasi nyata jumlah aktivitas &amp; media per tahun dari
-CASIO (angka 300 aktivitas/5 tahun &amp; 30.000 media di §2 adalah
-asumsi kerja, bukan data resmi dari CASIO)?</li>
+CASIO (angka 300 aktivitas/5 tahun &amp; 30.000 media di <a href="#skala-acuan-resmi">§2 Skala Acuan Resmi</a> adalah asumsi kerja,
+bukan data resmi dari CASIO)?</li>
 <li>Apakah staff CASIO butuh lebih dari 1 mode akses (misal 1 staff
 khusus hanya boleh pindah data, tidak boleh edit konten), atau cukup 1
-mode kerja untuk semua staff seperti di §1?</li>
+mode kerja untuk semua staff seperti di <a href="#produk">§1
+Produk</a>?</li>
 </ol>
 <h2 id="pembagian-tugas-kelompok">11. Pembagian tugas kelompok</h2>
 <p>Tiap modul punya 1 GitHub Issue sebagai tempat kelompok itu
@@ -457,42 +460,42 @@ berkoordinasi &amp; melacak progress.</p>
 <tr class="odd">
 <td>OS-1</td>
 <td>Manajemen Aktivitas</td>
-<td><code>apps/frontend/src/modules/activities/</code>,
+<td>• <code>apps/frontend/src/modules/activities/</code><br>•
 <code>apps/bff/src/routes/activities.js</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/1">#1</a></td>
 </tr>
 <tr class="even">
 <td>OS-2</td>
 <td>Import Media &amp; Progress</td>
-<td><code>apps/frontend/src/modules/media-import/</code>,
+<td>• <code>apps/frontend/src/modules/media-import/</code><br>•
 <code>apps/bff/src/routes/media.js</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/2">#2</a></td>
 </tr>
 <tr class="odd">
 <td>OS-3</td>
 <td>Galeri &amp; Story</td>
-<td><code>apps/frontend/src/modules/gallery-story/</code>,
+<td>• <code>apps/frontend/src/modules/gallery-story/</code><br>•
 <code>apps/bff/src/cache/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/3">#3</a></td>
 </tr>
 <tr class="even">
 <td>OS-4</td>
 <td>Kurasi Portfolio</td>
-<td><code>apps/frontend/src/modules/portfolio-builder/</code>,
+<td>• <code>apps/frontend/src/modules/portfolio-builder/</code><br>•
 <code>apps/bff/src/routes/portfolios.js</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/4">#4</a></td>
 </tr>
 <tr class="odd">
 <td>OS-5</td>
 <td>Presentasi &amp; Export PDF</td>
-<td><code>apps/frontend/src/modules/present-export/</code>,
+<td>• <code>apps/frontend/src/modules/present-export/</code><br>•
 <code>apps/bff/src/routes/export.js</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/5">#5</a></td>
 </tr>
 <tr class="even">
 <td>OS-6</td>
 <td>Transfer Data &amp; Dashboard</td>
-<td><code>apps/frontend/src/modules/transfer-dashboard/</code>,
+<td>• <code>apps/frontend/src/modules/transfer-dashboard/</code><br>•
 <code>apps/bff/src/routes/transfer.js</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/6">#6</a></td>
 </tr>
@@ -519,68 +522,69 @@ berkoordinasi &amp; melacak progress.</p>
 <tr class="odd">
 <td>PDC-1</td>
 <td>Data Model &amp; Core CRUD</td>
-<td><code>apps/backend/app/models/</code>,
+<td>• <code>apps/backend/app/models/</code><br>•
 <code>apps/backend/app/routers/activities.py</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/7">#7</a></td>
 </tr>
 <tr class="even">
 <td>PDC-2</td>
 <td>Ingest &amp; Dedup Media</td>
-<td><code>apps/backend/app/ingest/</code></td>
+<td>• <code>apps/backend/app/ingest/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/8">#8</a></td>
 </tr>
 <tr class="odd">
 <td>PDC-3</td>
 <td>Rendition Pipeline</td>
-<td><code>apps/backend/app/rendition/</code></td>
+<td>• <code>apps/backend/app/rendition/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/9">#9</a></td>
 </tr>
 <tr class="even">
 <td>PDC-4</td>
 <td>Search &amp; Indexing</td>
-<td><code>apps/backend/app/search/</code></td>
+<td>• <code>apps/backend/app/search/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/10">#10</a></td>
 </tr>
 <tr class="odd">
 <td>PDC-5</td>
 <td>Portfolio &amp; Story API</td>
-<td><code>apps/backend/app/routers/portfolios.py</code></td>
+<td>• <code>apps/backend/app/routers/portfolios.py</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/11">#11</a></td>
 </tr>
 <tr class="even">
 <td>PDC-6</td>
 <td>PDF Export Engine</td>
-<td><code>apps/backend/app/export/</code></td>
+<td>• <code>apps/backend/app/export/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/12">#12</a></td>
 </tr>
 <tr class="odd">
 <td>PDC-7</td>
 <td>Job &amp; Progress Infrastruktur</td>
-<td><code>apps/backend/app/jobs/</code></td>
+<td>• <code>apps/backend/app/jobs/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/13">#13</a></td>
 </tr>
 <tr class="even">
 <td>PDC-8</td>
 <td>Export Package</td>
-<td><code>apps/backend/app/transfer/export_package.py</code></td>
+<td>• <code>apps/backend/app/transfer/export_package.py</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/14">#14</a></td>
 </tr>
 <tr class="odd">
 <td>PDC-9</td>
 <td>Import Package</td>
-<td><code>apps/backend/app/transfer/import_package.py</code></td>
+<td>• <code>apps/backend/app/transfer/import_package.py</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/15">#15</a></td>
 </tr>
 <tr class="even">
 <td>PDC-10</td>
 <td>Backup &amp; Schema Guard</td>
-<td><code>apps/backend/app/backup/</code></td>
+<td>• <code>apps/backend/app/backup/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/16">#16</a></td>
 </tr>
 <tr class="odd">
 <td>PDC-11</td>
 <td>Benchmark &amp; API Docs</td>
-<td><code>apps/backend/benchmarks/</code>, <code>docs/api/</code></td>
+<td>• <code>apps/backend/benchmarks/</code><br>•
+<code>docs/api/</code></td>
 <td><a href="https://github.com/drestanto/portfolio-organizer/issues/17">#17</a></td>
 </tr>
 </tbody>
