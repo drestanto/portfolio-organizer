@@ -15,9 +15,13 @@ langkah yang membingungkan, tanyakan, jangan dikira-kira.
 Kamu **tidak punya akses push** ke repo utama (`drestanto/portfolio-organizer`) — itu memang
 disengaja, supaya histori `main` bersih dan semua masuk lewat PR yang direview. Jadi:
 
-1. **Fork** repo ini ke akun GitHub-mu sendiri (tombol "Fork" di halaman repo, atau
-   `gh repo fork drestanto/portfolio-organizer --clone`).
-2. Clone **fork-mu sendiri**, bukan repo utama:
+1. **Tidak harus tiap anggota fork sendiri-sendiri** — boleh saja kalau mau begitu, tapi juga
+   boleh **1 orang per kelompok** yang fork repo ini ke akun GitHub-nya (tombol "Fork" di
+   halaman repo, atau `gh repo fork drestanto/portfolio-organizer --clone`), lalu tambahkan
+   anggota kelompok yang lain sebagai **collaborator** di fork itu (Settings → Collaborators
+   di repo fork, bukan di repo utama) supaya semua anggota bisa kerja di fork yang sama —
+   clone, push branch, dan buka PR dari fork yang sama ke repo utama.
+2. Clone **fork kelompokmu**, bukan repo utama:
    ```bash
    git clone https://github.com/<username-kamu>/portfolio-organizer.git
    cd portfolio-organizer
