@@ -6,7 +6,7 @@ import {
   renderHeader,
   renderEmptyState,
 } from "../../shared/ui.js";
-import { mountProgress, startImport, isBusy } from "./progress.js";
+import { mountProgress, startImport, isBusy, clearCompletedSummary } from "./progress.js";
 
 export async function mount(container) {
   renderHeader(
@@ -52,7 +52,6 @@ export async function mount(container) {
   });
 
   // File list
-  const fileList = document.createElement("ul");
   const counter = document.createElement("p");
   let selectedFiles = [];
 
@@ -65,25 +64,19 @@ export async function mount(container) {
     importButton.disabled = isBusy() || !activitySelect.value || selectedFiles.length === 0;
   };
   mountProgress(container, updateButton);
-  container.append(fileList);
+
   updateButton();
 
   activitySelect.addEventListener("change", updateButton);
   importButton.addEventListener("click", () => startImport(activitySelect.value, selectedFiles));
 
   function handleFiles(files) {
-    selectedFiles = files;
+    clearCompletedSummary();
 
-    fileList.replaceChildren();
+    selectedFiles = files;
 
     counter.textContent =
       `${selectedFiles.length} file dipilih`;
-
-    selectedFiles.forEach((file) => {
-      const item = document.createElement("li");
-      item.textContent = file.name;
-      fileList.appendChild(item);
-    });
 
     updateButton();
   }
