@@ -1,5 +1,6 @@
 /**
- * OS-2 (progress bar): kirim import, lalu polling status job secara async.
+ * OS-2 (progress bar & cancel/summary): kirim import, polling status job secara async,
+ * serta mendukung pembatalan, ringkasan hasil, dan penanganan partial failure.
  * State disimpan di level modul, jadi tetap ada walaupun user pindah tab.
  */
 import { apiGet, apiPost } from "../../shared/api.js";
