@@ -55,6 +55,22 @@ router.get("/jobs/:id", async (req, res) => {
   }
 });
 
+router.post("/jobs/:id/cancel", async (req, res) => {
+  try {
+    const result = await callBackend(
+      "POST",
+      `/jobs/${encodeURIComponent(req.params.id)}/cancel`
+    );
+
+    return res.json(result);
+  } catch (error) {
+    return res.status(502).json({
+      code: "BACKEND_ERROR",
+      message: error.message,
+    });
+  }
+});
+
 // TODO (OS-2): implementasikan antrean SJF di sisi BFF untuk request thumbnail vs file besar
 // yang datang bersamaan -- lihat SPEC.md §7 poin 2 untuk kenapa ini penting.
 
